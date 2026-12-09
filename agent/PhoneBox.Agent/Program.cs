@@ -1145,9 +1145,10 @@ app.MapPost("/api/rules/pause", (int? minutes, RuleEngine rules) =>
 app.MapGet("/api/state", (long? ev, HttpContext ctx) =>
     Results.Json(State(ctx.RequestServices, ev, !RequestGate.IsIosApp(ctx.Request.Headers), ctx.Request.Headers["X-PhoneBox-Device"].ToString())));
 
-// Live stream (server-sent events) for the phone: "state" every second, "event" as soon as one happens, "work" when it
-// changes. The Android shell keeps one connection open instead of polling; the panel falls back to polling without it.
-// Open streams wake on the same second, so build one state frame per platform group on each tick.
+// Live stream (server-sent events) for the phone: "state" every Display.StatsRefreshSec seconds (1 unless the user
+// slowed the monitoring data down), "event" as soon as one happens, "work" when it changes. The Android shell keeps one
+// connection open instead of polling; the panel falls back to polling without it.
+// Open streams of the same pace wake on the same edge, so build one state frame per platform group on each tick.
 // Everything State() reads is a singleton, so the root provider will do.
 var stateFrames = new StateFrameCache(() => State(app.Services, null), new JsonSerializerOptions(JsonSerializerDefaults.Web));
 var iosStateFrames = new StateFrameCache(() => State(app.Services, null, includeAndroid: false), new JsonSerializerOptions(JsonSerializerDefaults.Web));
@@ -1174,7 +1175,7 @@ app.MapGet("/api/stream", async (HttpContext ctx, PushStore push, SessionMonitor
     using var wake = new SemaphoreSlim(0);
     var poked = 0;
     void OnEmit() { try { wake.Release(); } catch (ObjectDisposedException) { } }
-    // something the phone shows just changed (see StateSignal): send a state now, not at the next whole second
+    // something the phone shows just changed (see StateSignal): send a state now, not at the next tick
     void OnPoke() { Volatile.Write(ref poked, 1); OnEmit(); }
     push.Emitted += OnEmit;
     StateSignal.Changed += OnPoke;
@@ -1185,7 +1186,7 @@ app.MapGet("/api/stream", async (HttpContext ctx, PushStore push, SessionMonitor
         var next = 0L;
         var lastSpec = 0L;
         var lastState = 0L;
-        var tick = 0;
+        var lastWorkSent = 0L;
         while (!ct.IsCancellationRequested)
         {
             foreach (var e in push.Since(seq)) { if (e.Reaches(device)) await Send("event", e); seq = e.Seq; }
@@ -1202,13 +1203,18 @@ app.MapGet("/api/stream", async (HttpContext ctx, PushStore push, SessionMonitor
             }
             if (tickDue)
             {
-                if (tick++ % 2 == 0)
+                // the work feed keeps its own 2 s clock, whatever pace the monitoring data keeps
+                if (now - lastWorkSent >= 2000)
                 {
+                    lastWorkSent = now;
                     var work = WorkFeed.Build(sessions, gh, configStore.Get().WorkBuddy, WorkBuddyHook.InstalledCached());
                     var json = JsonSerializer.Serialize(work, opts);
                     if (json != lastWork) { lastWork = json; await Send("work", work); }
                 }
-                next = (now / 1000 + 1) * 1000; // the next whole second, the same for every stream (see stateFrames)
+                // the monitoring data's pace (Settings › Display): aligned to whole steps, so every stream of the same
+                // pace wakes on the same edge (see stateFrames). A poke still sends a frame within 100 ms.
+                var refreshMs = configStore.Get().Display.StatsRefreshSec * 1000L;
+                next = (now / refreshMs + 1) * refreshMs;
             }
             // spectrum frames for a visualizer on screen (SpectrumAnalyzer runs only while a panel asks for it). While
             // capture runs, every open stream gets them, also a second phone without a visualizer: the stream is opened

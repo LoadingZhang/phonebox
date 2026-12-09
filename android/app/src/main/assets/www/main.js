@@ -101,7 +101,7 @@ export const FALLBACK_PAGES = [{
 export const DEFAULT_CFG = {
   weather: { city: 'Tallinn', lat: 59.437, lon: 24.745, unit: 'celsius', model: '' },
   night: { enabled: true, start: '00:30', end: '07:30', brightness: 0.02 },
-  display: { showSeconds: true, idleReturnSec: 90, vibrate: true, finishToast: true, finishToastSec: 3, finishSound: false, approvalSound: false, notifySound: false, finishTone: 'rising', approvalTone: 'beeps', notifyTone: 'beeps', finishSoundVolume: 70, volumeKeys: true, nightWhenUnreachable: false, unreachableNightDelayMin: 5, controlsSide: 'none', pageBar: 'dots', pageBarSide: 'bottom' },
+  display: { showSeconds: true, idleReturnSec: 90, statsRefreshSec: 1, vibrate: true, finishToast: true, finishToastSec: 3, finishSound: false, approvalSound: false, notifySound: false, finishTone: 'rising', approvalTone: 'beeps', notifyTone: 'beeps', finishSoundVolume: 70, volumeKeys: true, nightWhenUnreachable: false, unreachableNightDelayMin: 5, controlsSide: 'none', pageBar: 'dots', pageBarSide: 'bottom' },
   opencode: { alwaysCountdownSec: 10 },
   workBuddy: { alwaysCountdownSec: 10 },
   pages: FALLBACK_PAGES,
@@ -4206,7 +4206,11 @@ window.onAgentStream = (event, data) => {
   else if (event === 'spectrum') window.dispatchEvent(new CustomEvent('phonebox-spectrum', { detail: d }));
   else if (event === 'event') { if (evPre) { evPre.push(d); if (evPre.length > 100) evPre.shift(); } else evOffer(d); }
 };
-export const streaming = () => streamOn && Date.now() - lastStateAt < 3000;
+// How long a state frame may be old before the panel stops trusting the stream: the agent paces the monitoring data by
+// display.statsRefreshSec (Settings › Display), so a slower pace must not read as a dead stream. The slop covers a
+// frame in flight and a late tick; at the default 1 s it is the 3 s the panel always used.
+export const stateStaleMs = () => Math.max(3000, (Number(cfg?.display?.statsRefreshSec) || 1) * 1000 + 2000);
+export const streaming = () => streamOn && Date.now() - lastStateAt < stateStaleMs();
 
 // Nobody can see the panel: the screen is off or another app is in front (the shell tells us — WebView.onPause() does not
 // stop JavaScript — and a browser tab reports it as hidden). The shell closes the stream then, and the polling that
@@ -4237,7 +4241,9 @@ function wokeUp() {
 // Failed polls in a row. While the agent can't be reached, the poll waits 2, 4, 8 and then 10 s between attempts instead
 // of 1 s (#1035): each attempt costs the app a connection, and 10 s is still a quick return once the computer is back.
 let pollFails = 0;
-export const pollWait = (fails) => (fails > 0 ? Math.min(10_000, 1000 * 2 ** fails) : 1000);
+// The poll follows the same pace as the stream (Settings › Display): a phone without a live stream (iOS, a browser tab)
+// asks as often as the user allowed, and a failure still backs off to 10 s.
+export const pollWait = (fails) => (fails > 0 ? Math.min(10_000, 1000 * 2 ** fails) : Math.max(1000, (Number(cfg?.display?.statsRefreshSec) || 1) * 1000));
 
 export async function poll() {
   // a pending replay must go through even while the stream is live: the stream only sends events newer than

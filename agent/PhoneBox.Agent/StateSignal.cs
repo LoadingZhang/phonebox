@@ -2,7 +2,8 @@ namespace PhoneBox.Agent;
 
 /// <summary>
 /// "Something the phone shows has just changed" (a volume or media control, a new track, a pause): the live streams send
-/// a state at once instead of at the next whole second. Slow-moving numbers (CPU, network) keep the 1 s clock.
+/// a state at once instead of at the next tick. Slow-moving numbers (CPU, network) keep the stream's own pace, which is
+/// <see cref="DisplayConfig.StatsRefreshSec"/> seconds.
 /// </summary>
 public static class StateSignal
 {

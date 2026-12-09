@@ -604,6 +604,8 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.display.h24": "24 小時制 (14:05)",
       "s.display.h12": "12 小時制 (2:05 PM)",
       "s.display.showSeconds": "時鐘顯示秒數",
+      "s.display.statsRefresh": "監控資料重新整理間隔（秒）",
+      "s.display.statsRefreshHint": "電腦連接時，手機上的 CPU、GPU、記憶體和網速數字多久更新一次（1 到 6 秒）。按鈕、音量、切換頁面和會話狀態仍然即時送達；間隔越長，手機越涼快、電池越耐用。",
       "s.display.vibrate": "工作階段結束或需要輸入時震動",
       "s.display.finishToast": "工作階段結束時顯示提示",
       "s.display.finishSound": "工作階段結束時播放提示音",

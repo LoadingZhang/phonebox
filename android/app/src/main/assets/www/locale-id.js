@@ -604,6 +604,8 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.display.h24": "24 jam (14:05)",
       "s.display.h12": "12 jam (2:05 PM)",
       "s.display.showSeconds": "Tampilkan detik pada jam",
+      "s.display.statsRefresh": "Segarkan data pemantauan setiap (detik)",
+      "s.display.statsRefreshHint": "Seberapa sering angka CPU, GPU, memori, dan jaringan di ponsel diperbarui selama komputer terhubung (1 sampai 6). Tombol, volume, ganti halaman, dan sesi tetap datang seketika; jeda yang lebih lama membuat ponsel lebih dingin dan baterai lebih tahan.",
       "s.display.vibrate": "Berikan getaran ketika sesi berakhir atau memerlukan masukan",
       "s.display.finishToast": "Tampilkan pesan ketika sesi berakhir",
       "s.display.finishSound": "Suara ketika sesi berakhir",

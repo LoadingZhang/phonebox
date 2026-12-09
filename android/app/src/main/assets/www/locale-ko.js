@@ -604,6 +604,8 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.display.h24": "24시간 (14:05)",
       "s.display.h12": "12시간 (오후 2시 05분)",
       "s.display.showSeconds": "시계에 초 보이기",
+      "s.display.statsRefresh": "모니터링 데이터 새로 고침 간격(초)",
+      "s.display.statsRefreshHint": "컴퓨터가 연결된 동안 휴대폰의 CPU, GPU, 메모리, 네트워크 숫자를 몇 초마다 갱신할지 정합니다(1~6초). 버튼, 볼륨, 페이지 전환, 세션 소식은 즉시 도착합니다. 간격이 길수록 휴대폰이 덜 뜨거워지고 배터리도 오래 갑니다.",
       "s.display.vibrate": "세션이 끝나거나 입력이 필요할 때 진동",
       "s.display.finishToast": "세션이 끝날 때 메시지 보이기",
       "s.display.finishSound": "세션이 끝날 때 소리 재생",

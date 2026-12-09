@@ -1001,6 +1001,8 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
           <div class="field" style="max-width:420px"><label data-i18n="s.display.timeFormat">Time format</label>
           <select data-bind="display.hour12" data-type="hour12"><option value="false" data-i18n="s.display.h24">24-hour (14:05)</option><option value="true" data-i18n="s.display.h12">12-hour (2:05 PM)</option><option value="auto" data-i18n="s.display.orientation.auto">Follow the phone</option></select></div>
         <label class="check"><input type="checkbox" data-bind="display.showSeconds"> <span data-i18n="s.display.showSeconds">Show seconds on the clock</span></label>
+        <div class="field" style="max-width:420px"><label data-i18n="s.display.statsRefresh">Refresh monitoring data every (seconds)</label><input type="number" min="1" max="6" step="1" data-bind="display.statsRefreshSec" data-type="int"></div>
+        <p class="hint" data-i18n="s.display.statsRefreshHint">How often the phone's CPU, GPU, memory and network numbers update while the computer is connected (1 to 6). Buttons, volume, page changes and session updates still arrive at once; a slower pace keeps the phone cooler and its battery longer.</p>
         <label class="check"><input type="checkbox" data-bind="display.vibrate"> <span data-i18n="s.display.vibrate">Vibrate when a session finishes or needs input</span></label>
         <label class="check"><input type="checkbox" data-bind="display.finishToast"> <span data-i18n="s.display.finishToast">Show a message when a session finishes</span></label>
         <div class="field" style="max-width:420px"><label data-i18n="s.display.finishToastSec">How long the finished message stays (seconds)</label>

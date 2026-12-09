@@ -350,6 +350,10 @@ public sealed class DisplayConfig
     public string Hour12 { get; set; } = "false";
     /// <summary>Return to the first page after this many idle seconds; 0 = never.</summary>
     public int IdleReturnSec { get; set; } = 90;
+    /// <summary>How often the phone's monitoring numbers (CPU, GPU, memory, network) refresh, in seconds (1-6). Every
+    /// live stream sends the state frame on this clock; buttons, volume, page changes, session and notification updates
+    /// poke a frame of their own at once, so only the numbers wait. Kept under the phone's 8 s stream read timeout.</summary>
+    public int StatsRefreshSec { get; set; } = 1;
     /// <summary>Vibrate when a session finishes or needs input.</summary>
     public bool Vibrate { get; set; } = true;
     /// <summary>Show a message when a session finishes. The "needs input" message always shows.</summary>
@@ -1336,6 +1340,7 @@ public sealed partial class ConfigStore(string path)
         c.Display.PageBarSide = c.Display.PageBarSide is "bottom" or "left" or "right" ? c.Display.PageBarSide : "bottom";
         c.Display.ControlsSide = c.Display.ControlsSide is "left" or "right" ? c.Display.ControlsSide : "none";
         c.Display.IdleReturnSec = Math.Clamp(c.Display.IdleReturnSec, 0, 3600);
+        c.Display.StatsRefreshSec = Math.Clamp(c.Display.StatsRefreshSec, 1, 6);
         c.Display.IdleDimMin = Math.Clamp(c.Display.IdleDimMin, 0, 1440);
         c.Display.Wallpaper ??= new();
         c.Display.Wallpaper.Dim = Math.Clamp(c.Display.Wallpaper.Dim, 0, 90);

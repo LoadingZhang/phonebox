@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Monitoring data refresh interval (Settings › Display)**: how often the phone's CPU, GPU, memory and network numbers
+  update, 1 to 6 seconds (`display.statsRefreshSec`, 1 by default). The live stream sends its state frame on that clock,
+  while buttons, volume, page changes, sessions and notifications still go out at once. The change applies without a
+  restart. A phone without the matching app build keeps polling every second (its panel trusts the stream for 3 s).
+
 - **Task board** widget (Web & data) and an **a Trello card is due** rule: the open Trello cards assigned to you by due
   date, overdue in red and today's in the accent colour, with their board, list and labels; optionally only some
   boards, done cards and cards without a due date. Read-only, with an API key and a read-only token kept write-only in

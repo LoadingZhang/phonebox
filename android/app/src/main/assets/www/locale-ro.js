@@ -589,6 +589,8 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.display.h24": "24 de ore (14:05)",
       "s.display.h12": "12 ore (2:05 PM)",
       "s.display.showSeconds": "Arată secundele pe ceas",
+      "s.display.statsRefresh": "Actualizează datele de monitorizare la fiecare (secunde)",
+      "s.display.statsRefreshHint": "Cât de des se actualizează cifrele de CPU, GPU, memorie și rețea pe telefon cât timp computerul este conectat (1 până la 6). Butoanele, volumul, schimbarea paginii și sesiunile sosesc în continuare imediat; un interval mai mare ține telefonul mai rece și bateria mai mult.",
       "s.display.vibrate": "Vibrează când o sesiune se termină sau așteaptă răspuns",
       "s.display.finishToast": "Arată un mesaj când o sesiune se termină",
       "s.display.finishSound": "Sunet când o sesiune se termină",

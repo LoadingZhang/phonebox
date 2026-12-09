@@ -604,6 +604,8 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.display.h24": "24 hodin (14:05)",
       "s.display.h12": "12 hodin (14:05)",
       "s.display.showSeconds": "Zobrazení sekund na hodinách",
+      "s.display.statsRefresh": "Obnovovat data monitorování každých (sekund)",
+      "s.display.statsRefreshHint": "Jak často se na telefonu aktualizují údaje CPU, GPU, paměti a sítě, dokud je počítač připojený (1 až 6). Tlačítka, hlasitost, změna stránky a relace dorazí i nadále okamžitě; delší interval udrží telefon chladnější a baterii na delší dobu.",
       "s.display.vibrate": "Vibrace, když relace končí nebo potřebuje vstup",
       "s.display.finishToast": "Zobrazit zprávu při ukončení relace",
       "s.display.finishSound": "Zvuk při ukončení relace",

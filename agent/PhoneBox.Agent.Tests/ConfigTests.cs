@@ -235,6 +235,29 @@ public class ConfigTests
         Assert.Null(Load("{\"display\":{\"rotationPages\":[\"no-such-page\"]}}").Display.RotationPages);
     }
 
+    // The monitoring data's pace: 1 s unless the user slowed it, never 0 (a busy loop) and never past the phone's 8 s
+    // stream read timeout. The phone reads the value to know when a quiet stream means a dead one.
+    [Theory]
+    [InlineData(0, 1)]
+    [InlineData(-5, 1)]
+    [InlineData(1, 1)]
+    [InlineData(3, 3)]
+    [InlineData(6, 6)]
+    [InlineData(60, 6)]
+    public void StatsRefreshIntervalIsClampedAndSentToThePhone(int configured, int expected)
+    {
+        var config = Load($"{{\"display\":{{\"statsRefreshSec\":{configured}}}}}");
+        Assert.Equal(expected, config.Display.StatsRefreshSec);
+        var display = JsonSerializer.SerializeToElement(config.ToPublic(), ConfigStore.WriteOpts).GetProperty("display");
+        Assert.Equal(expected, display.GetProperty("statsRefreshSec").GetInt32());
+    }
+
+    [Fact]
+    public void StatsRefreshIntervalDefaultsToOneSecond()
+    {
+        Assert.Equal(1, Load("{}").Display.StatsRefreshSec);
+    }
+
     // The panel converts the forecast itself, so the only values the agent hands it are the two it knows how to show.
     [Theory]
     [InlineData("""{"weather":{"city":"Tallinn","lat":59.437,"lon":24.745}}""", "celsius")]

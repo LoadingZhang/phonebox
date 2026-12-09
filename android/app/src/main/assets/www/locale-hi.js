@@ -604,6 +604,8 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.display.h24": "24- घंटे (14: 05)",
       "s.display.h12": "12- घंटे (2: 05 पूर्वाह्न)",
       "s.display.showSeconds": "घड़ी पर सेकण्ड दिखाएँ",
+      "s.display.statsRefresh": "मॉनिटरिंग डेटा हर (सेकंड) में रीफ़्रेश करें",
+      "s.display.statsRefreshHint": "कंप्यूटर कनेक्ट रहने पर फ़ोन पर CPU, GPU, मेमोरी और नेटवर्क के आंकड़े कितनी देर में अपडेट हों (1 से 6)। बटन, वॉल्यूम, पेज बदलना और सत्र अब भी तुरंत पहुंचते हैं; लंबा अंतराल फ़ोन को ठंडा रखता है और बैटरी देर तक चलती है।",
       "s.display.vibrate": "जब सत्र समाप्त हो या इनपुट की आवश्यकता हो तो शोर करें",
       "s.display.finishToast": "जब सत्र समाप्त हो तो संदेश दिखाएँ",
       "s.display.finishSound": "जब सत्र समाप्त हो तो ध्वनि बजाएँ",
